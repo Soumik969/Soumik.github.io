@@ -2,19 +2,19 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Decode } from "./Decode";
 
-/** Page title + one-line description, as on al-folio pages. `compact` is for long titles (project pages). */
+/** Page title + one-line description. `compact` is for long titles (project pages, posts). */
 export function PageHeader({ title, description, compact = false }: { title: ReactNode; description?: ReactNode; compact?: boolean }) {
   return (
-    <header className="mb-8">
+    <header className={compact ? "pt-12 pb-10 sm:pt-20 sm:pb-14" : "pt-12 pb-8 sm:pt-20 sm:pb-12"}>
       <h1
         className={cn(
-          "leading-[1.15] font-light tracking-[-0.015em] text-balance",
-          compact ? "text-[1.875rem] sm:text-[2.25rem]" : "text-[2.25rem] sm:text-[2.75rem]",
+          "font-medium tracking-[-0.035em]",
+          compact ? "max-w-[22ch] text-[2.1rem] leading-[1.08] sm:text-[3.25rem]" : "text-[3.25rem] leading-none sm:text-[5rem]",
         )}
       >
         {typeof title === "string" && !compact ? <Decode text={title} /> : title}
       </h1>
-      {description && <p className="mt-3 max-w-3xl text-muted">{description}</p>}
+      {description && <p className="mt-5 max-w-[58ch] text-[1.1rem] text-muted">{description}</p>}
     </header>
   );
 }

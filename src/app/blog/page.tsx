@@ -17,14 +17,14 @@ export default function Blog() {
     <>
       <PageHeader title="Blog" />
       {posts.length === 0 ? (
-        <p className="text-muted">Nothing here yet. Check back soon.</p>
+        <p className="text-[1.1rem] text-muted">Nothing here yet. Check back soon.</p>
       ) : (
         <ul className="divide-y divide-divider border-y border-divider">
           {posts.map((p) => (
-            <li key={p.slug} className="grid gap-1 py-6 sm:grid-cols-[10rem_1fr] sm:items-baseline sm:gap-6">
-              <p className="text-sm whitespace-nowrap text-muted">{formatDate(p.date)}</p>
+            <li key={p.slug} className="grid gap-1 py-6 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <p className="whitespace-nowrap text-muted">{formatDate(p.date)}</p>
               <div>
-                <h2 className="text-[1.15rem] leading-snug font-medium">
+                <h2 className="text-[1.5rem] leading-snug tracking-[-0.015em] font-medium">
                   <Link href={`/blog/${p.slug}/`} className="transition-colors hover:text-accent">
                     {p.title}
                   </Link>

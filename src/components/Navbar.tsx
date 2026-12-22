@@ -6,8 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/cn";
 import { CloseIcon, MenuIcon } from "./Icons";
-import { ScrollProgress } from "./ScrollProgress";
-import { SocialLinks } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
 /** `also`: other sections that count as this item for the active highlight. */
@@ -47,7 +45,7 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-divider bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/85">
+    <header className="sticky top-0 z-50 bg-bg">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-1.5 focus:text-white dark:focus:text-bg"
@@ -55,17 +53,18 @@ export function Navbar() {
         Skip to content
       </a>
       <nav aria-label="Main">
-        <div className="mx-auto flex h-14 max-w-[1000px] items-center justify-between px-4">
+        <div className="page-width flex h-16 items-center justify-between">
+          {/* The front page already opens with the name in large type. */}
           {home ? (
-            <SocialLinks size={22} />
+            <span />
           ) : (
-            <Link href="/" className="text-xl font-light text-fg hover:text-accent">
-              <span className="font-bold">{profile.firstName}</span> {profile.lastName}
+            <Link href="/" className="font-medium tracking-[-0.01em]">
+              {profile.name}
             </Link>
           )}
 
-          <div className="flex items-center gap-1">
-            <ul ref={list} className="relative hidden items-center md:flex">
+          <div className="flex items-center gap-1 md:gap-6">
+            <ul ref={list} className="relative hidden items-center gap-7 md:flex">
               {navItems.map((item) => {
                 const active = isActive(pathname, item.href, item.also);
                 return (
@@ -73,15 +72,15 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={cn("px-2 py-2 transition-colors hover:text-accent lg:px-3", active ? "font-medium text-accent" : "text-fg")}
+                      className={cn("py-2 transition-colors hover:text-fg", active ? "text-fg" : "text-muted")}
                     >
                       {item.label}
                     </Link>
                   </li>
                 );
               })}
-              <li aria-hidden role="presentation" className="pointer-events-none absolute -bottom-0.5 left-0">
-                <span ref={bar} className="block h-0.5 w-px origin-left bg-accent opacity-0 transition-transform duration-500 ease-out" />
+              <li aria-hidden role="presentation" className="pointer-events-none absolute bottom-0 left-0">
+                <span ref={bar} className="block h-px w-px origin-left bg-accent opacity-0 transition-transform duration-500 ease-out" />
               </li>
             </ul>
             <ThemeToggle />
@@ -99,7 +98,7 @@ export function Navbar() {
         </div>
 
         {open && (
-          <ul id="mobile-menu" className="border-t border-divider px-4 py-2 md:hidden">
+          <ul id="mobile-menu" className="page-width border-b border-divider pt-1 pb-5 md:hidden">
             {navItems.map((item) => {
               const active = isActive(pathname, item.href, item.also);
               return (
@@ -108,7 +107,7 @@ export function Navbar() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={cn("block py-2 text-right", active ? "font-medium text-accent" : "text-fg")}
+                    className={cn("block py-2 text-[1.6rem] leading-tight font-medium tracking-[-0.02em]", active ? "text-accent" : "text-fg")}
                   >
                     {item.label}
                   </Link>
@@ -118,8 +117,6 @@ export function Navbar() {
           </ul>
         )}
       </nav>
-
-      <ScrollProgress />
     </header>
   );
 }
