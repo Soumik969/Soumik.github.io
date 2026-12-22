@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { ProjectCard } from "@/components/ProjectCard";
 import { PublicationList } from "@/components/PublicationList";
+import { RiseList } from "@/components/RiseList";
 import { projectCategories, projects } from "@/content/projects";
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function Works() {
           >
             {cat}
           </h2>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <RiseList className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {projects
               .filter((p) => p.category === cat)
               .map((p) => (
@@ -36,7 +37,7 @@ export default function Works() {
                   <ProjectCard project={p} />
                 </li>
               ))}
-          </ul>
+          </RiseList>
         </section>
       ))}
     </>

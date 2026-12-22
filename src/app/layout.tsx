@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { PageCurtain } from "@/components/PageCurtain";
 import { themeScript } from "@/components/ThemeToggle";
 import { profile } from "@/content/profile";
 import { SITE_URL } from "@/lib/site";
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <PageCurtain />
       </body>
     </html>
   );

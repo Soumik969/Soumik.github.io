@@ -22,8 +22,8 @@ export default function Contact() {
     <>
       <PageHeader title="Contact" />
       <p className="mb-6 max-w-2xl">
-        I’m always happy to talk about physics — research, projects or collaborations, especially around quantum devices and topological systems. Email is the
-        quickest way to reach me.
+        I’m always happy to talk about research, projects or collaborations, especially around quantum devices and topological systems. Email is the quickest
+        way to reach me.
       </p>
       <ul className="space-y-4">
         {rows.map((r) => (

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/cn";
 import { CloseIcon, MenuIcon } from "./Icons";
@@ -29,6 +29,22 @@ export function Navbar() {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const home = isActive(pathname, "/");
+  const list = useRef<HTMLUListElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+
+  // Slide the underline to the current page's link; re-measure when the menu changes size (font loaded, window resized).
+  useEffect(() => {
+    const place = () => {
+      const link = list.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!bar.current) return;
+      bar.current.style.opacity = link ? "1" : "0";
+      if (link) bar.current.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    if (list.current) ro.observe(list.current);
+    return () => ro.disconnect();
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-divider bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/85">
@@ -49,7 +65,7 @@ export function Navbar() {
           )}
 
           <div className="flex items-center gap-1">
-            <ul className="hidden items-center md:flex">
+            <ul ref={list} className="relative hidden items-center md:flex">
               {navItems.map((item) => {
                 const active = isActive(pathname, item.href, item.also);
                 return (
@@ -64,6 +80,9 @@ export function Navbar() {
                   </li>
                 );
               })}
+              <li aria-hidden role="presentation" className="pointer-events-none absolute -bottom-0.5 left-0">
+                <span ref={bar} className="block h-0.5 w-px origin-left bg-accent opacity-0 transition-transform duration-500 ease-out" />
+              </li>
             </ul>
             <ThemeToggle />
             <button

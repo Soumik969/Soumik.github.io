@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { Decode } from "./Decode";
 
 /** Page title + one-line description, as on al-folio pages. `compact` is for long titles (project pages). */
 export function PageHeader({ title, description, compact = false }: { title: ReactNode; description?: ReactNode; compact?: boolean }) {
@@ -11,7 +12,7 @@ export function PageHeader({ title, description, compact = false }: { title: Rea
           compact ? "text-[1.875rem] sm:text-[2.25rem]" : "text-[2.25rem] sm:text-[2.75rem]",
         )}
       >
-        {title}
+        {typeof title === "string" && !compact ? <Decode text={title} /> : title}
       </h1>
       {description && <p className="mt-3 max-w-3xl text-muted">{description}</p>}
     </header>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Decode } from "@/components/Decode";
 import { PageHeader } from "@/components/PageHeader";
 import { Profile } from "@/components/Profile";
 import { profile } from "@/content/profile";
@@ -15,7 +16,10 @@ export default function About() {
       <PageHeader
         title={
           <>
-            <span className="font-bold">{profile.firstName}</span> {profile.lastName}
+            <span className="font-bold">
+              <Decode text={profile.firstName} onLoad />
+            </span>{" "}
+            <Decode text={profile.lastName} onLoad offset={profile.firstName.length} />
           </>
         }
       />
