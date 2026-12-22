@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { ProjectRow } from "@/components/ProjectRow";
+import { ProjectCard } from "@/components/ProjectCard";
 import { PublicationList } from "@/components/PublicationList";
-import { RiseList } from "@/components/RiseList";
-import { Section } from "@/components/Section";
 import { projectCategories, projects } from "@/content/projects";
 
 export const metadata: Metadata = {
@@ -16,21 +14,30 @@ export default function Works() {
   return (
     <>
       <PageHeader title="Works" />
-      <Section id="cat-publications" title="Publications">
+      <section aria-labelledby="cat-publications" className="mb-12">
+        <h2 id="cat-publications" className="mb-6 border-b border-divider pb-2 text-right text-[1.5rem] leading-tight font-light text-muted">
+          Publications
+        </h2>
         <PublicationList />
-      </Section>
+      </section>
       {projectCategories.map((cat) => (
-        <Section key={cat} id={`cat-${cat.toLowerCase().replace(/\s+/g, "-")}`} title={cat}>
-          <RiseList className="divide-y divide-divider border-t border-divider">
+        <section key={cat} aria-labelledby={`cat-${cat.toLowerCase().replace(/\s+/g, "-")}`} className="mb-12">
+          <h2
+            id={`cat-${cat.toLowerCase().replace(/\s+/g, "-")}`}
+            className="mb-6 border-b border-divider pb-2 text-right text-[1.5rem] leading-tight font-light text-muted"
+          >
+            {cat}
+          </h2>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {projects
               .filter((p) => p.category === cat)
               .map((p) => (
                 <li key={p.slug}>
-                  <ProjectRow project={p} />
+                  <ProjectCard project={p} />
                 </li>
               ))}
-          </RiseList>
-        </Section>
+          </ul>
+        </section>
       ))}
     </>
   );

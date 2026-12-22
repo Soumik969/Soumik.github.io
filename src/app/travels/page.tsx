@@ -12,17 +12,20 @@ export const metadata: Metadata = {
 };
 
 const places = photoPlaces.filter((p) => p.slug !== "food");
-const groups = places.map((p) => ({ ...p, meta: `${p.country}, ${p.date}` }));
+const groups = places.map((p) => ({ ...p, meta: `${p.country} · ${p.date} · ${p.photos.length} photos` }));
 
 export default function Travels() {
   return (
     <>
       <PageHeader title="Travels" />
-      <nav aria-label="Places" className="">
-        <ul className="flex max-w-[52rem] flex-wrap gap-x-6 gap-y-1 text-[1.1rem]">
+      <nav aria-label="Places" className="-mt-2 mb-2">
+        <ul className="flex flex-wrap gap-2 text-sm">
           {places.map((p) => (
             <li key={p.slug}>
-              <a href={`#${p.slug}`} className="text-muted transition-colors hover:text-fg">
+              <a
+                href={`#${p.slug}`}
+                className="inline-block rounded-full border border-divider px-3 py-1 text-muted transition-colors hover:border-accent hover:text-accent"
+              >
                 {p.name}
               </a>
             </li>
@@ -31,7 +34,7 @@ export default function Travels() {
       </nav>
       <PhotoGallery groups={groups} />
 
-      <p className="mt-16 text-[1.25rem]">
+      <p className="mt-14 text-center text-muted">
         Want to see my cooking skills?{" "}
         <Link href="/food/" className="link inline-flex items-center gap-1.5">
           Let’s have a look <ArrowRightIcon size={14} />

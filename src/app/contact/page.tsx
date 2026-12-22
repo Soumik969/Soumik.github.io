@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FileIcon, GitHubIcon, MailIcon } from "@/components/Icons";
 import { PageHeader } from "@/components/PageHeader";
 import { profile } from "@/content/profile";
 import { asset } from "@/lib/site";
@@ -11,35 +12,32 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   const rows = [
-    { label: "Personal email", text: profile.emails.personal, href: `mailto:${profile.emails.personal}` },
-    { label: "Academic email", text: profile.emails.academic, href: `mailto:${profile.emails.academic}` },
-    { label: "GitHub", text: `github.com/${profile.githubHandle}`, href: profile.github, external: true },
-    { label: "CV", text: "Download (PDF)", href: asset(profile.cvPath), external: true },
+    { icon: <MailIcon />, label: "Personal email", text: profile.emails.personal, href: `mailto:${profile.emails.personal}` },
+    { icon: <MailIcon />, label: "Academic email", text: profile.emails.academic, href: `mailto:${profile.emails.academic}` },
+    { icon: <GitHubIcon />, label: "GitHub", text: `github.com/${profile.githubHandle}`, href: profile.github, external: true },
+    { icon: <FileIcon />, label: "CV", text: "Download (PDF)", href: asset(profile.cvPath), external: true },
   ];
 
   return (
     <>
       <PageHeader title="Contact" />
-      <p className="mb-12 max-w-[58ch] text-[1.1rem]">
+      <p className="mb-6 max-w-2xl">
         I’m always happy to talk about research, projects or collaborations, especially around quantum devices and topological systems. Email is the quickest
         way to reach me.
       </p>
-      <dl className="divide-y divide-divider border-y border-divider">
+      <ul className="space-y-4">
         {rows.map((r) => (
-          <div key={r.label} className="grid gap-x-10 gap-y-1 py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-baseline">
-            <dt className="text-muted">{r.label}</dt>
-            <dd>
-              <a
-                href={r.href}
-                {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="link text-[1.2rem] tracking-[-0.01em] break-words sm:text-[1.6rem]"
-              >
+          <li key={r.label} className="flex items-center gap-4">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-tint text-accent">{r.icon}</span>
+            <span>
+              <span className="block text-sm text-muted">{r.label}</span>
+              <a href={r.href} {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="link text-[1.05rem] break-all">
                 {r.text}
               </a>
-            </dd>
-          </div>
+            </span>
+          </li>
         ))}
-      </dl>
+      </ul>
     </>
   );
 }

@@ -35,43 +35,41 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   ];
 
   return (
-    <article>
+    <article className="max-w-3xl">
       <PageHeader compact title={p.title} description={p.summary} />
 
-      <div className="grid gap-x-10 gap-y-10 border-t border-divider pt-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <dl className="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1">
-          {meta.map(([k, v]) => (
-            <div key={k}>
-              <dt className="text-[0.95rem] text-muted">{k}</dt>
-              <dd>{v}</dd>
-            </div>
+      <dl className="mb-8 grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-1.5 rounded-lg bg-surface px-5 py-4 text-[0.95rem] sm:grid-cols-[8rem_1fr] sm:gap-x-6">
+        {meta.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-muted">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul className="list-disc space-y-3 pl-6 leading-relaxed">
+        {p.details.map((d) => (
+          <li key={d}>
+            <RichText text={d} />
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-8 text-sm text-muted">
+        <span className="font-medium">Keywords:</span> {p.keywords.join(" · ")}
+      </p>
+
+      {p.links && p.links.length > 0 && (
+        <div className="mt-6 flex flex-wrap gap-3">
+          {p.links.map((l) => (
+            <a key={l.href} href={isExternal(l.href) ? l.href : asset(l.href)} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+              {l.label} <ExternalIcon size={14} />
+            </a>
           ))}
-        </dl>
-
-        <div className="max-w-[68ch]">
-          <ul className="space-y-5">
-            {p.details.map((d) => (
-              <li key={d}>
-                <RichText text={d} />
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-10 text-[0.95rem] text-muted">Keywords: {p.keywords.join(", ")}</p>
-
-          {p.links && p.links.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {p.links.map((l) => (
-                <a key={l.href} href={isExternal(l.href) ? l.href : asset(l.href)} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-                  {l.label} <ExternalIcon size={14} />
-                </a>
-              ))}
-            </div>
-          )}
         </div>
-      </div>
+      )}
 
-      <p className="mt-16">
+      <p className="mt-12">
         <Link href="/projects/" className="link inline-flex items-center gap-2">
           <ArrowLeftIcon size={16} /> All works
         </Link>

@@ -44,8 +44,8 @@ export function ThemeToggle() {
       title="Toggle dark mode"
       className="flex h-9 w-9 items-center justify-center rounded text-fg transition-colors hover:text-accent"
     >
-      <MoonIcon className="turn-in dark:hidden" />
-      <SunIcon className="turn-in hidden dark:block" />
+      <MoonIcon className="dark:hidden" />
+      <SunIcon className="hidden dark:block" />
     </button>
   );
 }

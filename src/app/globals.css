@@ -7,30 +7,31 @@
 /* Colours switch on <html data-theme>; the inline script in layout.tsx sets it before first paint. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Taken from the lab photo on the front page: graphite, and the brass of the refrigerator plates. */
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --fg: #1d1c1a;
-  --muted: #67635c;
-  --accent: #8a6414;
-  --divider: rgb(29 28 26 / 0.16);
+  --fg: #111111;
+  --muted: #6b6b6b;
+  --accent: #b509ac;
+  --accent-hover: #9f0897;
+  --divider: rgb(0 0 0 / 0.1);
   --card: #ffffff;
-  --surface: #f3f1ed;
-  --tint: rgb(138 100 20 / 0.09);
-  --header: 4rem;
+  --surface: #f7f7f8;
+  --tint: rgb(181 9 172 / 0.06);
 }
 
+/* Dark: a near-black, slightly cool background with lifted cards, softened text and a brighter cyan accent. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1c1b19;
-  --fg: #efece6;
-  --muted: #a8a298;
-  --accent: #dcb05a;
-  --divider: rgb(239 236 230 / 0.16);
-  --card: #252421;
-  --surface: #252421;
-  --tint: rgb(220 176 90 / 0.12);
+  --bg: #0d0e10;
+  --fg: #e3e4e8;
+  --muted: #9a9ea7;
+  --accent: #3fb5dc;
+  --accent-hover: #67c6e6;
+  --divider: #25282d;
+  --card: #15171a;
+  --surface: #15171a;
+  --tint: rgb(63 181 220 / 0.12);
 }
 
 @theme inline {
@@ -43,7 +44,7 @@
   --color-surface: var(--surface);
   --color-tint: var(--tint);
 
-  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -56,8 +57,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition:
@@ -65,15 +66,11 @@ body {
     color 0.2s ease;
 }
 
-/* The shared content column; .home and .photo-zoom break out of it. */
-@utility page-width {
-  width: 100%;
-  max-width: 77rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-  @media (width >= 48rem) {
-    padding-inline: 2.5rem;
-  }
+/* In dark mode a faint accent glow sits behind the top of the page; it scrolls away with the content. */
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(70rem 28rem at 50% -12rem, rgb(63 181 220 / 0.09), transparent 70%) no-repeat,
+    var(--bg);
 }
 
 /* Typeset defaults: headings set tighter than body text and wrap in balanced lines;
@@ -104,15 +101,18 @@ body {
   outline-offset: 2px;
 }
 
-/* Links keep the text colour and carry a brass underline. */
+/* Links inside running text: a light underline at rest so they are not told apart by colour alone. */
 @utility link {
+  color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 4px;
-  transition: color 0.15s ease;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
   &:hover {
-    color: var(--accent);
+    text-decoration-color: currentColor;
   }
 }
 
@@ -129,24 +129,26 @@ body {
   }
 }
 
-/* Place names on the photo pages. */
+/* Section headings, styled like al-folio's category titles: more room above, close to their content. */
 @utility section-title {
-  font-size: 1.9rem;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  margin-top: 4.5rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  margin-top: 3rem;
+  margin-bottom: 0.875rem;
 }
 
+/* Buttons: one shape (6px corners, 1px accent border, 40px tall) in two weights. */
 @utility btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  border: 1px solid var(--fg);
-  border-radius: 2px;
-  font-size: 1rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
   transition:
@@ -156,145 +158,22 @@ body {
 }
 
 @utility btn-primary {
-  background: var(--fg);
+  background: var(--accent);
   color: var(--bg);
   &:hover {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
   }
 }
 
 @utility btn-outline {
+  color: var(--accent);
   &:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    background: var(--tint);
   }
-}
-
-/* Front page: on wide screens the lab photo runs from the menu to the bottom of the window and out to its right edge. */
-.home-name {
-  font-size: clamp(3.75rem, 8.2vw, 8.5rem);
-  font-weight: 500;
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  padding-block: 2.5rem 1.75rem;
-}
-.home-photo {
-  margin-inline: calc(50% - 50vw);
-  aspect-ratio: 4 / 5;
-}
-.home-text {
-  max-width: 40rem;
-  padding-top: 2rem;
-}
-@media (width >= 60rem) {
-  .home {
-    --edge: max(2.5rem, calc(50vw - 36rem));
-    display: grid;
-    grid-template: auto 1fr / minmax(0, 1fr) 42vw;
-    column-gap: 4rem;
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
-    padding-left: var(--edge);
-  }
-  .home-name {
-    padding-block: clamp(1rem, 6svh, 4.5rem) clamp(1.25rem, 5svh, 3.5rem);
-    margin-left: -0.05em;
-  }
-  .home-photo {
-    grid-area: 1 / 2 / 3 / 3;
-    position: sticky;
-    top: var(--header);
-    height: calc(100svh - var(--header));
-    margin: 0;
-    aspect-ratio: auto;
-  }
-  .home-text {
-    padding-top: 0;
-  }
-}
-
-/* The sun or moon turns into place whenever the theme button swaps them. */
-@utility turn-in {
-  animation: turn-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes turn-in {
-  from {
-    opacity: 0;
-    rotate: -120deg;
-    scale: 0.5;
-  }
-}
-
-/* Moving to another page: it fades in. */
-.page-in {
-  animation: page-in 0.5s ease-out;
-}
-@keyframes page-in {
-  from {
-    opacity: 0;
-  }
-}
-
-/* Top of the Photos page (PhotoZoom). Each cell has the shape of the window, so the middle one fills it at 3x (a little more, for the gaps). */
-.photo-zoom {
-  --gap: 0.6vw;
-  position: relative;
-  width: 100vw;
-  margin: 0 calc(50% - 50vw) 0.5rem;
-}
-.photo-zoom-view {
-  height: calc(100svh - var(--header));
-  overflow: hidden;
-}
-.photo-zoom-grid {
-  display: grid;
-  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
-  height: 100%;
-  & img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .photo-zoom {
-      height: 210svh;
-      view-timeline: --photo-zoom block;
-    }
-    .photo-zoom-view {
-      position: sticky;
-      top: var(--header);
-    }
-    .photo-zoom-grid {
-      animation: photo-zoom linear both;
-      animation-timeline: --photo-zoom;
-      animation-range: contain 0% contain 92%;
-    }
-  }
-}
-@keyframes photo-zoom {
-  from {
-    scale: 3.1;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
-  }
-  to {
-    scale: 1;
-  }
-}
-
-/* PhotoZoom is as wide as the window including the scrollbar; do not let that scroll sideways. */
-body {
-  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .turn-in,
-  .page-in {
-    animation: none;
-  }
   *,
   *::before,
   *::after {

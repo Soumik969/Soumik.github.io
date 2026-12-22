@@ -14,10 +14,10 @@ export type PhotoGroup = { slug: string; name: string; meta?: string; photos: (P
 
 const sameShape = (p: Photo) => Math.abs(p.thumbWidth / p.thumbHeight - p.width / p.height) < 0.02;
 
-/* Row layouts for phones and for wider screens (content width at 390 px and 1232 px, row height, gap — in px).
+/* Row layouts for phones and for wider screens (content width at 390 px and 1000 px, row height, gap — in px).
    Rows scale with the actual width, so between these sizes they just get a little shorter. */
-const MOBILE = { width: 350, height: 125, gap: 6 };
-const DESKTOP = { width: 1152, height: 260, gap: 8 };
+const MOBILE = { width: 358, height: 125, gap: 6 };
+const DESKTOP = { width: 968, height: 215, gap: 8 };
 
 /**
  * Full-width rows of thumbnails. Each photo's flex-grow is its aspect ratio, so the photos in a row share one
@@ -39,7 +39,7 @@ function PhotoRows({ photos, onOpen }: { photos: Photo[]; onOpen: (index: number
               e.preventDefault();
               onOpen(i);
             }}
-            className="group relative mb-1.5 block min-w-0 basis-0 overflow-hidden bg-surface sm:mb-2"
+            className="group relative mb-1.5 block min-w-0 basis-0 overflow-hidden rounded-md bg-surface sm:mb-2"
             style={{ flexGrow: ratios[i], aspectRatio: `${ph.thumbWidth} / ${ph.thumbHeight}` }}
           >
             <img
@@ -49,7 +49,7 @@ function PhotoRows({ photos, onOpen }: { photos: Photo[]; onOpen: (index: number
               height={ph.thumbHeight}
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover transition-[transform,opacity,filter] duration-300 group-hover:scale-[1.03] group-hover:opacity-90"
+              className="absolute inset-0 h-full w-full object-cover transition-[transform,opacity,filter] duration-300 group-hover:scale-[1.03] group-hover:opacity-90 dark:brightness-90 dark:group-hover:opacity-100 dark:group-hover:brightness-105"
             />
           </a>
           {mobile.has(i) && <span aria-hidden className="basis-full sm:hidden" />}
@@ -123,7 +123,7 @@ export function PhotoGallery({ groups: places, headings = true }: { groups: Phot
               <h2 id={`${pl.slug}-title`} className="section-title mb-1">
                 {pl.name}
               </h2>
-              {pl.meta && <p className="mt-1 mb-5 text-muted">{pl.meta}</p>}
+              {pl.meta && <p className="mb-4 text-sm text-muted">{pl.meta}</p>}
             </>
           )}
           <PhotoRows photos={pl.photos} onOpen={(i) => setOpen({ place: p, index: i })} />
