@@ -40,8 +40,7 @@ export default function About() {
           with Prof. Thomas Schmidt&apos;s group (University of Luxembourg) is on arXiv and in revision at Physical Review B.
         </p>
         <p>
-          More about my work is on the <Link href="/projects/">Works</Link> page and in my <Link href="/cv/">CV</Link>. When I&apos;m not doing physics, I
-          travel and take <Link href="/photos/">photos</Link>.
+          More about my work is on the <Link href="/projects/">Works</Link> page and in my <Link href="/cv/">CV</Link>.
         </p>
       </div>
     </article>
